@@ -1,11 +1,14 @@
-# Line endings: always LF in the repository, also when committing from Windows
+# Text files: always LF line endings in the repository
 * text=auto eol=lf
 
-# Pictures and fonts are binary, never compare or merge them as text
+# Binary files: never change them
 *.png binary
 *.jpg binary
 *.gif binary
+*.webp binary
+*.ico binary
 *.otf binary
+*.woff2 binary
 
 # Show the Python function or class of every change in diffs
 *.py diff=python
