@@ -5,7 +5,7 @@ description = "Modular display system for HUB75 LED panels on a Raspberry Pi"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2",
-    "pyyaml>=6",
+    "ruamel.yaml>=0.18",
     "pillow",
 ]
 
