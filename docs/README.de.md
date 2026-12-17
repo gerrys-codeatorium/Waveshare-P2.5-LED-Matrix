@@ -22,6 +22,28 @@ Baue eigene Module – Uhren, Countdowns, Krypto-Ticker, Animationen – und las
 
 ---
 
+> [!IMPORTANT]
+> **Umbau läuft – Dezember 2026**
+>
+> Das Projekt wird gerade in zwei Teile aufgeteilt: **`controller/`** (Python auf dem Pi, gesteuert über eine HTTP-API) und **`web/`** (eine neue Web-Oberfläche). Teile dieser Anleitung beschreiben noch den alten Aufbau – die alte Browser-Vorschau, `pip install -e ".[web]"`, `--preview`.
+>
+> Als Nächstes kommen fertige Docker-Images für beide Teile. Die Web-Oberfläche gibt es nur als Image.
+>
+> Ich mache bis Anfang Januar Pause. Issues und Fragen beantworte ich danach – danke für deine Geduld!
+>
+> **Erfahrene** können die Steuerung schon jetzt starten: Schritte 1–3 aus dem [Schnellstart](#-schnellstart), dann statt der Schritte 4–6:
+>
+> ```bash
+> python3 -m venv --system-site-packages .venv
+> .venv/bin/pip install ~/rpi-rgb-led-matrix   # Python-Anbindung der LED-Bibliothek
+> .venv/bin/pip install -e controller
+> cp controller/config/config.example.yaml controller/config/config.yaml
+> sudo .venv/bin/ledmatrix-panel               # Panel-Dienst, der einzige Teil mit root
+> cd controller && ../.venv/bin/ledmatrix config/config.yaml   # in einem zweiten Terminal, ohne sudo
+> ```
+>
+> Danach unter `http://<IP deines Pi>:8080/api/docs` die Anzeige ein- und ausschalten, die Helligkeit und die Module ändern.
+
 ## 🎄 Saison-Highlight: Weihnachts-Countdown
 
 Bring deine Matrix in Weihnachtsstimmung: eine funkelnde Lichterkette, ein Tannenbaum mit leuchtendem Stern,
