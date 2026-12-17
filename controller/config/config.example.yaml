@@ -18,6 +18,8 @@ api:
   host: 0.0.0.0             # 0.0.0.0 = reachable in your home network
   port: 8080
   stream: true              # live picture for the web interface, false = off
+  # tls_cert: certs/cert.pem  # optional HTTPS: certificate and key file,
+  # tls_key: certs/key.pem    # both set = HTTPS, both missing = HTTP
 
 power: true                 # display on or off, the API saves it here
 fps: 30                     # frames per second

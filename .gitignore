@@ -9,6 +9,7 @@ config.yaml
 .env
 secrets.*
 *.egg-info/
+certs/
 
 # Private content, e.g. your own images and GIFs
 private/

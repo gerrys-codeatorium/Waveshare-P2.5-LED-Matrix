@@ -5,7 +5,7 @@ import threading
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
@@ -65,6 +65,15 @@ class ApiConfig(BaseModel):
     host: str = "0.0.0.0"      # 0.0.0.0 = reachable in your home network
     port: int = Field(8080, ge=1, le=65535)
     stream: bool = True        # live picture, false = switched off
+        # HTTPS: both paths set = HTTPS, both empty = HTTP
+    tls_cert: str | None = None
+    tls_key: str | None = None
+
+    @model_validator(mode="after")
+    def _both_or_none(self) -> "ApiConfig":
+        if bool(self.tls_cert) != bool(self.tls_key):
+            raise ValueError("HTTPS needs both tls_cert and tls_key")
+        return self
 
 
 class Config(BaseModel):
