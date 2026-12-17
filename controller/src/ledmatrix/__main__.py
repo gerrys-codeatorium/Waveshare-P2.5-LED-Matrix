@@ -5,7 +5,7 @@ import argparse
 from ledmatrix.api.hub import FrameHub
 from ledmatrix.api.server import start_api
 from ledmatrix.config import load_config
-from ledmatrix.modules import create_module
+from ledmatrix.modules import build_modules
 from ledmatrix.panel.client import PanelClient
 from ledmatrix.scheduler import Scheduler
 
@@ -20,13 +20,14 @@ def main() -> None:
 
     cfg = load_config(args.config)
     hw = cfg.hardware
-    modules = [create_module(m, hw.width, hw.height, cfg.language, index=i)
-               for i, m in enumerate(cfg.modules) if m.enabled]
+    modules = build_modules(cfg)
 
     # the panels via the panel service; without it everything else still runs
     panels = PanelClient(hw, cfg.panel.socket)
     hub = FrameHub(hw.width, hw.height, target=panels)
     scheduler = Scheduler(hub, modules, fps=cfg.fps)
+    panels.power(cfg.power)                 # as it was last saved
+    scheduler.power(cfg.power)
     start_api(cfg, scheduler, hub, args.port or cfg.api.port)
 
     try:

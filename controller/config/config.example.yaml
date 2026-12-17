@@ -19,6 +19,7 @@ api:
   port: 8080
   stream: true              # live picture for the web interface, false = off
 
+power: true                 # display on or off, the API saves it here
 fps: 30                     # frames per second
 language: en                # en, de, fr, es – missing texts fall back to English
 

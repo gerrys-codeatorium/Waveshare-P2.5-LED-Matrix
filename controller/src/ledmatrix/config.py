@@ -73,6 +73,7 @@ class Config(BaseModel):
     hardware: HardwareConfig = HardwareConfig()
     panel: PanelConfig = PanelConfig()
     api: ApiConfig = ApiConfig()
+    power: bool = True                 # display on or off, kept across restarts
     fps: int = Field(30, ge=1, le=120)
     modules: list[ModuleConfig] = []
     language: str = "en"
