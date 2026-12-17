@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AppFooter, SettingsButton, useTheme } from "codeatorium-ui/next";
+import ControllerSetting from "./components/ControllerSetting";
 import LanguageSetting from "./components/LanguageSetting";
 import MainTabs, { type TabId } from "./components/MainTabs";
 import { useLanguage } from "./i18n/LanguageProvider";
@@ -21,6 +22,7 @@ export default function Home() {
                         <h1 className="header__logo">LED Matrix</h1>
                         <div className="header__actions">
                             <SettingsButton theme={theme}>
+                                <ControllerSetting />
                                 <LanguageSetting />
                             </SettingsButton>
                         </div>

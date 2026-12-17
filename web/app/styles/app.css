@@ -7,3 +7,11 @@
 .placeholder {
     color: var(--text-muted);
 }
+
+/* Controller address in the settings: problems in the error color */
+.controller-setting__state--no-panel,
+.controller-setting__state--unreachable,
+.controller-setting__state--invalid,
+.controller-setting__state--failed {
+    color: var(--danger);
+}
