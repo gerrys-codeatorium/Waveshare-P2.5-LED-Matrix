@@ -5,6 +5,7 @@ import { AppFooter, SettingsButton, useTheme } from "codeatorium-ui/next";
 import ControllerSetting from "./components/ControllerSetting";
 import LanguageSetting from "./components/LanguageSetting";
 import MainTabs, { type TabId } from "./components/MainTabs";
+import LiveTab from "./components/tabs/LiveTab";
 import { useLanguage } from "./i18n/LanguageProvider";
 
 export default function Home() {
@@ -31,7 +32,8 @@ export default function Home() {
                     <MainTabs activeTab={activeTab} onChange={setActiveTab} />
 
                     <div className="card app-frame__main">
-                        <p className="placeholder">{t.placeholder}</p>
+                        {activeTab === "live" && <LiveTab />}
+                        {activeTab !== "live" && <p className="placeholder">{t.placeholder}</p>}
                     </div>
 
                     <AppFooter />
