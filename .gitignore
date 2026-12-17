@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
+build/
 
 # Local configuration (config.example.yaml is allowed)
 config.yaml

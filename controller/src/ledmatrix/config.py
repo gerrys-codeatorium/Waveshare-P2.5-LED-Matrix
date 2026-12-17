@@ -52,17 +52,19 @@ class ModuleConfig(BaseModel):
     # this entry in the YAML file, so its comments stay with it when the list is reordered
     _node: CommentedMap | None = PrivateAttr(None)
 
+
 class PanelConfig(BaseModel):
     """Connection to the panel service (ledmatrix-panel)."""
 
     socket: str = "/run/ledmatrix/panel.sock"  # same path as --socket of the service
 
-class WebConfig(BaseModel):
-    """Web interface (needs the web extra: pip install -e ".[web]")."""
 
-    enabled: bool = True
+class ApiConfig(BaseModel):
+    """HTTP API for the web interface. Always runs."""
+
     host: str = "0.0.0.0"      # 0.0.0.0 = reachable in your home network
     port: int = Field(8080, ge=1, le=65535)
+    stream: bool = True        # live picture, false = switched off
 
 
 class Config(BaseModel):
@@ -70,7 +72,7 @@ class Config(BaseModel):
 
     hardware: HardwareConfig = HardwareConfig()
     panel: PanelConfig = PanelConfig()
-    web: WebConfig = WebConfig()
+    api: ApiConfig = ApiConfig()
     fps: int = Field(30, ge=1, le=120)
     modules: list[ModuleConfig] = []
     language: str = "en"

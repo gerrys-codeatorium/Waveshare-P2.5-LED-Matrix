@@ -1,4 +1,4 @@
-"""Keeps the latest frame for the web interface and passes every frame on."""
+"""Keeps the latest frame for the live picture and passes every frame on."""
 
 import threading
 
@@ -8,13 +8,14 @@ from ledmatrix.renderer import Renderer
 
 
 class FrameHub:
-    """Sits in front of a renderer: every frame goes on to it (if there is one),
-    and a copy stays here for the browser."""
+    """Sits in front of the panels: every frame goes on to them, and while someone
+    watches the live picture, a copy stays here."""
 
     def __init__(self, width: int, height: int, target: Renderer | None = None) -> None:
         self.width = width
         self.height = height
-        self.target = target            # the panels, or None in the preview
+        self.target = target            # the panels
+        self.watchers = 0               # open live pictures, copies only when > 0
         self._lock = threading.Lock()
         self._frame = bytes(width * height * 3)
         self._frame_id = 0
@@ -22,19 +23,20 @@ class FrameHub:
     def show(self, image: Image.Image) -> None:
         if self.target is not None:
             self.target.show(image)
-        data = image.convert("RGB").tobytes()
-        with self._lock:
-            self._frame = data
-            self._frame_id += 1
+        if self.watchers:
+            self._store(image.convert("RGB").tobytes())
 
     def clear(self) -> None:
         if self.target is not None:
             self.target.clear()
-        with self._lock:
-            self._frame = bytes(self.width * self.height * 3)
-            self._frame_id += 1
+        self._store(bytes(self.width * self.height * 3))
 
     def latest(self) -> tuple[int, bytes]:
         """Number and raw RGB bytes of the newest frame."""
         with self._lock:
             return self._frame_id, self._frame
+
+    def _store(self, data: bytes) -> None:
+        with self._lock:
+            self._frame = data
+            self._frame_id += 1

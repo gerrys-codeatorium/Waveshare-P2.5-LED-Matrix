@@ -7,10 +7,6 @@ dependencies = [
     "pydantic>=2",
     "ruamel.yaml>=0.18",
     "pillow",
-]
-
-[project.optional-dependencies]
-web = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "psutil>=5.9",
@@ -18,7 +14,6 @@ web = [
 
 [project.scripts]
 ledmatrix = "ledmatrix.__main__:main"
-ledmatrix-preview = "ledmatrix.__main__:preview"
 ledmatrix-panel = "ledmatrix.panel.service:main"
 
 [build-system]
@@ -26,5 +21,4 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.package-data]
-"ledmatrix.web" = ["static/*"]
 "ledmatrix" = ["assets/fonts/*"]
