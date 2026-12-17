@@ -19,6 +19,7 @@ web = [
 [project.scripts]
 ledmatrix = "ledmatrix.__main__:main"
 ledmatrix-preview = "ledmatrix.__main__:preview"
+ledmatrix-panel = "ledmatrix.panel.service:main"
 
 [build-system]
 requires = ["setuptools>=61"]

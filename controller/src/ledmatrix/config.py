@@ -52,6 +52,10 @@ class ModuleConfig(BaseModel):
     # this entry in the YAML file, so its comments stay with it when the list is reordered
     _node: CommentedMap | None = PrivateAttr(None)
 
+class PanelConfig(BaseModel):
+    """Connection to the panel service (ledmatrix-panel)."""
+
+    socket: str = "/run/ledmatrix/panel.sock"  # same path as --socket of the service
 
 class WebConfig(BaseModel):
     """Web interface (needs the web extra: pip install -e ".[web]")."""
@@ -65,6 +69,7 @@ class Config(BaseModel):
     """The whole configuration."""
 
     hardware: HardwareConfig = HardwareConfig()
+    panel: PanelConfig = PanelConfig()
     web: WebConfig = WebConfig()
     fps: int = Field(30, ge=1, le=120)
     modules: list[ModuleConfig] = []

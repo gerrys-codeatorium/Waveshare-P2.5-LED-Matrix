@@ -5,6 +5,7 @@ import sys
 
 from ledmatrix.config import load_config
 from ledmatrix.modules import create_module
+from ledmatrix.panel.client import PanelClient
 from ledmatrix.scheduler import Scheduler
 from ledmatrix.web.hub import FrameHub
 from ledmatrix.web.server import start_web
@@ -28,8 +29,7 @@ def main() -> None:
     if args.preview:
         panels = None                    # simulate: no hardware needed
     else:
-        from ledmatrix.renderer import MatrixRenderer
-        panels = MatrixRenderer(hw)
+        panels = PanelClient(hw, cfg.panel.socket)     # via the panel service
 
     hub = FrameHub(hw.width, hw.height, target=panels)
     scheduler = Scheduler(hub, modules, fps=cfg.fps)

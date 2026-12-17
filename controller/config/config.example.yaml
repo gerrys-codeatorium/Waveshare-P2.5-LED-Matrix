@@ -11,6 +11,9 @@ hardware:
   rgb_sequence: RBG         # color order of your panels
   brightness: 50            # 0-100
 
+panel:
+  socket: /run/ledmatrix/panel.sock # where the panel service listens (ledmatrix-panel --socket)
+
 fps: 30                     # frames per second
 language: en                # en, de, fr, es – missing texts fall back to English
 
