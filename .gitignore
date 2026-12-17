@@ -4,12 +4,18 @@ __pycache__/
 .venv/
 build/
 
+# Node (web/)
+node_modules/
+.next/
+next-env.d.ts
+
 # Local configuration (config.example.yaml is allowed)
 config.yaml
 .env
 secrets.*
 *.egg-info/
 certs/
+web/data/
 
 # Private content, e.g. your own images and GIFs
 private/

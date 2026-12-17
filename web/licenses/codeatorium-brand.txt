@@ -1,0 +1,28 @@
+Copyright (c) 2026 GeRRy (gerrys-codeatorium). All rights reserved.
+
+This repository ("the Brand") is proprietary. It contains the logos, icons,
+names, colors and themes of the copyright holder and of the apps the
+copyright holder publishes.
+
+ALLOWED
+Anyone may use, run and self-host apps, websites and container images that
+the copyright holder publishes and that contain the Brand, as delivered,
+including the Brand's files they contain. This includes personal and
+commercial use of those published apps.
+
+NOT ALLOWED without prior written permission
+- using the Brand, or any part of it (logos, icons, names, colors, themes,
+  design), for other apps, websites, products or projects
+- copying, modifying, extracting or redistributing the Brand or any part
+  of it on its own or as part of other works
+- using the names or logos in a way that suggests a work comes from or is
+  endorsed by the copyright holder
+- removing or changing copyright notices
+
+FONTS
+The fonts in fonts/ (Space Grotesk, JetBrains Mono) are not covered by this
+license. They are licensed under the SIL Open Font License 1.1, see the
+license files in their folders.
+
+All other rights are reserved. The Brand is provided "as is", without
+warranty of any kind.

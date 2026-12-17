@@ -8,6 +8,12 @@ controller/
     GNU General Public License v3.0 (GPL-3.0)
     See controller/LICENSE
 
+web/
+    Proprietary: use and self-hosting allowed, copying not allowed
+    See web/LICENSE
+    Design template and brand inside it have their own licenses,
+    see web/licenses/
+
 Fonts in controller/src/ledmatrix/assets/fonts/
     SIL Open Font License 1.1
     See controller/src/ledmatrix/assets/fonts/OFL.txt

@@ -1,0 +1,5 @@
+@layer template, app;
+
+@import "codeatorium-ui/core/index.css";
+
+@import "./styles/app.css" layer(app);

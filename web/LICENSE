@@ -1,0 +1,27 @@
+Copyright (c) 2026 GeRRy (gerrys-codeatorium). All rights reserved.
+
+This folder ("the Web App") is the web interface of the LED Matrix project.
+It is proprietary and NOT covered by the GPL-3.0 of the controller/ folder.
+
+ALLOWED
+Anyone may use, run and self-host the Web App and the container images that
+the copyright holder publishes, as delivered. This includes personal and
+commercial use.
+
+NOT ALLOWED without prior written permission
+- copying, modifying or redistributing the Web App or any part of it
+  (source code, styles, design) on its own or as part of other works
+- using the Web App or any part of it to build other apps, websites or products
+- removing or changing copyright notices
+
+THIRD-PARTY PARTS WITH THEIR OWN LICENSES
+The Web App contains the design template codeatorium-ui and the brand
+codeatorium-brand (logos, icons, names, colors). They are NOT part of this
+license and are covered only by their own licenses in licenses/:
+- licenses/codeatorium-ui.txt
+- licenses/codeatorium-brand.txt
+- licenses/font-space-grotesk-OFL.txt and licenses/font-jetbrains-mono-OFL.txt
+  (fonts of the brand, SIL Open Font License 1.1)
+
+All other rights are reserved. The Web App is provided "as is", without
+warranty of any kind.

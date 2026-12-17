@@ -1,0 +1,9 @@
+/* ==========================================================================
+   LED MATRIX
+   App only, everything shared comes from codeatorium-ui.
+   ========================================================================== */
+
+/* Placeholder for tabs that are not built yet */
+.placeholder {
+    color: var(--text-muted);
+}
