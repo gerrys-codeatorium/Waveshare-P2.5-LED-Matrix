@@ -36,6 +36,18 @@ export const de = {
         switchOn: "Einschalten",
         switchOff: "Ausschalten",
     },
+    modules: {
+        duration: "Dauer (Sekunden)",
+        automatic: "automatisch",
+        up: "Nach oben",
+        down: "Nach unten",
+        save: "Speichern",
+        reset: "Verwerfen",
+        saved: "Gespeichert, die Module starten von vorn.",
+        rejected: "Nicht gespeichert",
+        failed: "Speichern hat nicht geklappt.",
+        invalidJson: "Ungültige Eingabe bei",
+    },
     placeholder: "Dieser Bereich kommt in einem der nächsten Schritte.",
 };
 

@@ -38,5 +38,17 @@ export const en: Texts = {
         switchOn: "Switch on",
         switchOff: "Switch off",
     },
+    modules: {
+        duration: "Duration (seconds)",
+        automatic: "automatic",
+        up: "Move up",
+        down: "Move down",
+        save: "Save",
+        reset: "Discard",
+        saved: "Saved, the modules start from the beginning.",
+        rejected: "Not saved",
+        failed: "Saving did not work.",
+        invalidJson: "Invalid input in",
+    },
     placeholder: "This part comes in one of the next steps.",
 };

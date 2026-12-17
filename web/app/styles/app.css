@@ -44,3 +44,68 @@
     width: 100%;
     accent-color: var(--accent);
 }
+
+/* --------------------------------------------------------------------------
+   MODULES TAB
+   -------------------------------------------------------------------------- */
+.modules {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.module {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+/* Switched off modules fade back */
+.module--off {
+    opacity: 0.6;
+}
+
+.module__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.module__switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    accent-color: var(--accent);
+}
+
+.module__type {
+    font-weight: 700;
+}
+
+.module__order {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* First module cannot go up, last cannot go down */
+.module__order .icon-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.module__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+    accent-color: var(--accent);
+}
+
+.modules__message {
+    font-weight: 600;
+}
+
+.modules__message--error {
+    color: var(--danger);
+}

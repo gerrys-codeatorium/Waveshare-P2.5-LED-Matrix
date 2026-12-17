@@ -6,6 +6,7 @@ import ControllerSetting from "./components/ControllerSetting";
 import LanguageSetting from "./components/LanguageSetting";
 import MainTabs, { type TabId } from "./components/MainTabs";
 import LiveTab from "./components/tabs/LiveTab";
+import ModulesTab from "./components/tabs/ModulesTab";
 import { useLanguage } from "./i18n/LanguageProvider";
 
 export default function Home() {
@@ -33,7 +34,8 @@ export default function Home() {
 
                     <div className="card app-frame__main">
                         {activeTab === "live" && <LiveTab />}
-                        {activeTab !== "live" && <p className="placeholder">{t.placeholder}</p>}
+                        {activeTab === "modules" && <ModulesTab />}
+                        {activeTab !== "live" && activeTab !== "modules" && <p className="placeholder">{t.placeholder}</p>}
                     </div>
 
                     <AppFooter />
