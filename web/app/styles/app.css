@@ -7,11 +7,6 @@
     --matrix-off: #000; /* LEDs that are off: always black, in both themes */
 }
 
-/* Placeholder for tabs that are not built yet */
-.placeholder {
-    color: var(--text-muted);
-}
-
 /* Controller address in the settings: problems in the error color */
 .controller-setting__state--no-panel,
 .controller-setting__state--unreachable,
