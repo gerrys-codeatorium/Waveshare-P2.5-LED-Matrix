@@ -1,6 +1,20 @@
 Copyright (c) 2026 GeRRy (gerrys-codeatorium). All rights reserved.
 
-This repository and all of its contents are proprietary.
-No permission is granted to use, copy, modify, merge, publish,
-distribute, sublicense or sell any part of it without prior
-written permission from the copyright holder.
+This repository ("the Template") is proprietary. It is the design system
+and app shell of apps published by the copyright holder.
+
+ALLOWED
+Anyone may use, run and self-host apps, websites and container images that
+the copyright holder publishes and that contain the Template, as delivered,
+including the Template's files and styles they contain. This includes
+personal and commercial use of those published apps.
+
+NOT ALLOWED without prior written permission
+- using the Template, or any part of it (source code, styles, components,
+  design), to build, design or style other apps, websites or products
+- copying, modifying, extracting or redistributing the Template or any part
+  of it on its own or as part of other works
+- removing or changing copyright notices
+
+All other rights are reserved. The Template is provided "as is", without
+warranty of any kind.
